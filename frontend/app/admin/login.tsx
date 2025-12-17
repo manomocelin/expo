@@ -74,11 +74,6 @@ export default function AdminLoginScreen() {
             <Text style={styles.loginButtonText}>Entrar</Text>
             <Ionicons name="arrow-forward" size={20} color="#fff" />
           </TouchableOpacity>
-
-          <View style={styles.infoBox}>
-            <Ionicons name="information-circle-outline" size={20} color="#e94560" />
-            <Text style={styles.infoText}>Senha padrão: mocelin2024</Text>
-          </View>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
