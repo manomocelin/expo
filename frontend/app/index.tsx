@@ -115,10 +115,11 @@ export default function HomeScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerTop}>
-          <View>
-            <Text style={styles.storeName}>Mocelin'S</Text>
-            <Text style={styles.storeSubtitle}>Atelier</Text>
-          </View>
+          <Image 
+            source={{ uri: LOGO_URL }} 
+            style={styles.logo}
+            contentFit="contain"
+          />
           <TouchableOpacity onPress={() => router.push('/cart')} style={styles.cartButton}>
             <Ionicons name="bag-outline" size={26} color="#fff" />
             {cartItemCount > 0 && (
