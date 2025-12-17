@@ -150,17 +150,4 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
   },
-  infoBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 30,
-    padding: 16,
-    backgroundColor: 'rgba(233, 69, 96, 0.1)',
-    borderRadius: 12,
-    gap: 10,
-  },
-  infoText: {
-    color: '#aaa',
-    fontSize: 14,
-  },
 });
