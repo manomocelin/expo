@@ -17,6 +17,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
 
@@ -57,8 +58,16 @@ export default function ProductsAdminScreen() {
   const [inStock, setInStock] = useState(true);
 
   useEffect(() => {
+    checkAuth();
     fetchData();
   }, []);
+
+  const checkAuth = async () => {
+    const logged = await AsyncStorage.getItem('admin_logged');
+    if (logged !== 'true') {
+      router.replace('/admin/login');
+    }
+  };
 
   const fetchData = async () => {
     try {
@@ -228,7 +237,7 @@ export default function ProductsAdminScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
+        <TouchableOpacity onPress={() => router.push('/admin/dashboard')} style={styles.headerButton}>
           <Ionicons name="arrow-back" size={24} color="#fff" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Produtos</Text>
@@ -257,6 +266,11 @@ export default function ProductsAdminScreen() {
                 ) : (
                   <View style={styles.productImagePlaceholder}>
                     <Ionicons name="image-outline" size={30} color="#444" />
+                  </View>
+                )}
+                {product.images && product.images.length > 1 && (
+                  <View style={styles.imageCountBadge}>
+                    <Text style={styles.imageCountText}>{product.images.length}</Text>
                   </View>
                 )}
               </View>
@@ -475,6 +489,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     backgroundColor: '#1a1a2e',
+    position: 'relative',
   },
   productImage: {
     width: '100%',
@@ -485,6 +500,20 @@ const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  imageCountBadge: {
+    position: 'absolute',
+    bottom: 4,
+    right: 4,
+    backgroundColor: 'rgba(0,0,0,0.7)',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  imageCountText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: 'bold',
   },
   productInfo: {
     flex: 1,

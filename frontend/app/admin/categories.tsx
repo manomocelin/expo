@@ -15,6 +15,7 @@ import {
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
 
@@ -34,8 +35,16 @@ export default function CategoriesAdminScreen() {
   const [description, setDescription] = useState('');
 
   useEffect(() => {
+    checkAuth();
     fetchCategories();
   }, []);
+
+  const checkAuth = async () => {
+    const logged = await AsyncStorage.getItem('admin_logged');
+    if (logged !== 'true') {
+      router.replace('/admin/login');
+    }
+  };
 
   const fetchCategories = async () => {
     try {
@@ -124,7 +133,7 @@ export default function CategoriesAdminScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
+        <TouchableOpacity onPress={() => router.push('/admin/dashboard')} style={styles.headerButton}>
           <Ionicons name="arrow-back" size={24} color="#fff" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Categorias</Text>

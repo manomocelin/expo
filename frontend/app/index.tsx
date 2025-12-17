@@ -9,7 +9,6 @@ import {
   RefreshControl,
   Dimensions,
   ActivityIndicator,
-  Platform,
 } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
@@ -49,6 +48,7 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const cartItems = useCartStore((state) => state.items);
+  const loadCart = useCartStore((state) => state.loadCart);
 
   const fetchData = async () => {
     try {
@@ -71,6 +71,7 @@ export default function HomeScreen() {
   };
 
   useEffect(() => {
+    loadCart();
     fetchData();
   }, []);
 
@@ -117,19 +118,14 @@ export default function HomeScreen() {
             <Text style={styles.storeName}>Mocelin'S</Text>
             <Text style={styles.storeSubtitle}>Atelier</Text>
           </View>
-          <View style={styles.headerActions}>
-            <TouchableOpacity onPress={() => router.push('/admin')} style={styles.iconButton}>
-              <Ionicons name="settings-outline" size={24} color="#fff" />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => router.push('/cart')} style={styles.cartButton}>
-              <Ionicons name="bag-outline" size={24} color="#fff" />
-              {cartItemCount > 0 && (
-                <View style={styles.cartBadge}>
-                  <Text style={styles.cartBadgeText}>{cartItemCount}</Text>
-                </View>
-              )}
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity onPress={() => router.push('/cart')} style={styles.cartButton}>
+            <Ionicons name="bag-outline" size={26} color="#fff" />
+            {cartItemCount > 0 && (
+              <View style={styles.cartBadge}>
+                <Text style={styles.cartBadgeText}>{cartItemCount}</Text>
+              </View>
+            )}
+          </TouchableOpacity>
         </View>
         
         {/* Search Bar */}
@@ -194,7 +190,7 @@ export default function HomeScreen() {
             <View style={styles.emptyState}>
               <Ionicons name="shirt-outline" size={64} color="#444" />
               <Text style={styles.emptyText}>Nenhum produto encontrado</Text>
-              <Text style={styles.emptySubtext}>Adicione produtos no painel admin</Text>
+              <Text style={styles.emptySubtext}>Em breve novidades!</Text>
             </View>
           ) : (
             <View style={styles.productsGrid}>
@@ -220,6 +216,12 @@ export default function HomeScreen() {
                     {!product.in_stock && (
                       <View style={styles.outOfStockBadge}>
                         <Text style={styles.outOfStockText}>Esgotado</Text>
+                      </View>
+                    )}
+                    {product.images && product.images.length > 1 && (
+                      <View style={styles.multiImageBadge}>
+                        <Ionicons name="images" size={12} color="#fff" />
+                        <Text style={styles.multiImageText}>{product.images.length}</Text>
                       </View>
                     )}
                   </View>
@@ -295,14 +297,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#888',
     marginTop: -4,
-  },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  iconButton: {
-    padding: 8,
   },
   cartButton: {
     padding: 8,
@@ -422,6 +416,23 @@ const styles = StyleSheet.create({
   },
   outOfStockText: {
     color: '#e94560',
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  multiImageBadge: {
+    position: 'absolute',
+    bottom: 8,
+    right: 8,
+    backgroundColor: 'rgba(0,0,0,0.7)',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  multiImageText: {
+    color: '#fff',
     fontSize: 11,
     fontWeight: 'bold',
   },
