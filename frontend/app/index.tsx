@@ -293,15 +293,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 12,
   },
-  storeName: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#e94560',
-  },
-  storeSubtitle: {
-    fontSize: 14,
-    color: '#888',
-    marginTop: -4,
+  logo: {
+    width: 120,
+    height: 50,
   },
   cartButton: {
     padding: 8,
