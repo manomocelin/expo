@@ -328,8 +328,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#2a2a4e',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
+    alignItems: 'center',
+  },
+  checkoutLogo: {
+    width: 120,
+    height: 60,
+    marginBottom: 16,
   },
   summaryRow: {
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
