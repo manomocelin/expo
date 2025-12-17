@@ -14,6 +14,8 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useCartStore, CartItem } from '../store/cartStore';
 
+const LOGO_URL = 'https://customer-assets.emergentagent.com/job_89fffe03-87f7-4ef3-bb11-85224bd3279f/artifacts/1pv933wr_Group%2024.jpeg';
+
 export default function CartScreen() {
   const router = useRouter();
   const items = useCartStore((state) => state.items);
