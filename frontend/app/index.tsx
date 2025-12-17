@@ -18,6 +18,7 @@ import * as Linking from 'expo-linking';
 import { useCartStore } from '../store/cartStore';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+const LOGO_URL = 'https://customer-assets.emergentagent.com/job_89fffe03-87f7-4ef3-bb11-85224bd3279f/artifacts/1pv933wr_Group%2024.jpeg';
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48) / 2;
 
