@@ -157,6 +157,11 @@ export default function CartScreen() {
 
           {/* Bottom Summary */}
           <View style={styles.bottomSummary}>
+            <Image 
+              source={{ uri: LOGO_URL }} 
+              style={styles.checkoutLogo}
+              contentFit="contain"
+            />
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>Total ({items.length} {items.length === 1 ? 'item' : 'itens'})</Text>
               <Text style={styles.summaryTotal}>R$ {total.toFixed(2).replace('.', ',')}</Text>
