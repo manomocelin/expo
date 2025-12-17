@@ -17,7 +17,9 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="product/[id]" />
         <Stack.Screen name="cart" />
-        <Stack.Screen name="admin" />
+        <Stack.Screen name="admin/index" />
+        <Stack.Screen name="admin/login" />
+        <Stack.Screen name="admin/dashboard" />
         <Stack.Screen name="admin/products" />
         <Stack.Screen name="admin/categories" />
       </Stack>
