@@ -254,8 +254,11 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>Mocelin'S Atelier</Text>
-          <Text style={styles.footerSubtext}>Moda com estilo e qualidade</Text>
+          <Image 
+            source={{ uri: LOGO_URL }} 
+            style={styles.footerLogo}
+            contentFit="contain"
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
