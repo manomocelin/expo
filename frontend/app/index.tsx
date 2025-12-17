@@ -512,14 +512,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 30,
   },
-  footerText: {
-    color: '#e94560',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  footerSubtext: {
-    color: '#666',
-    fontSize: 12,
-    marginTop: 4,
+  footerLogo: {
+    width: 150,
+    height: 80,
   },
 });
